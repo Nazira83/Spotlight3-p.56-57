@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3 • Module 3 • Now I Know! (Стр. 56–57)</title>
+<style>
+  :root {
+    --primary: #ff595e;
+    --secondary: #1982c4;
+    --accent: #ffca3a;
+    --green: #8ac926;
+    --green-dark: #5e9414;
+    --purple: #6a4c93;
+    --text: #1f2438;
+    --muted: #5a607a;
+    --card: rgba(255, 255, 255, 0.97);
+    --shadow: 0 12px 28px rgba(106, 76, 147, 0.16);
+  }
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  }
+  body {
+    margin: 0;
+    padding: 0 0 48px;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 25%, #a1c4fd 65%, #c2e9fb 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Шапка */
+  header {
+    background: linear-gradient(90deg, #6a4c93 0%, #1982c4 50%, #2ec4b6 100%);
+    color: #fff;
+    padding: 12px 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    font-size: 1.9rem;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 4px 10px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+  .brand small {
+    opacity: 0.92;
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .score-pill {
+    background: linear-gradient(135deg, #ffca3a, #ff9f1c);
+    color: #1f2438;
+    font-weight: 900;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.16);
+  }
+  .btn {
+    border: none;
+    border-radius: 13px;
+    padding: 8px 13px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.15s, filter 0.15s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  }
+  .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn:active { transform: scale(0.96); }
+  .btn-music { background: #ff595e; color: #fff; }
+  .btn-music.on { background: #8ac926; color: #172b03; }
+  .btn-glass { background: rgba(255,255,255,0.22); color: #fff; border: 1.5px solid rgba(255,255,255,0.55); }
+  .btn-cheat { background: #ffca3a; color: #1f2438; }
+  .btn-cert { background: linear-gradient(135deg, #ff9f1c, #ff595e); color: #fff; border: 2px solid #fff; }
+  .btn-speak {
+    background: linear-gradient(135deg, #4cc9f0, #1982c4);
+    color: #fff;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  .container {
+    max-width: 1020px;
+    margin: 20px auto;
+    padding: 0 14px;
+  }
+
+  /* Вкладки 5 игр */
+  .tabs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 11px;
+    margin-bottom: 20px;
+  }
+  .tab-card {
+    border-radius: 18px;
+    padding: 13px 14px;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    border: 3px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .tab-card:nth-child(1) { background: linear-gradient(135deg, #ff595e, #ff924c); }
+  .tab-card:nth-child(2) { background: linear-gradient(135deg, #1982c4, #4cc9f0); }
+  .tab-card:nth-child(3) { background: linear-gradient(135deg, #8ac926, #38b000); }
+  .tab-card:nth-child(4) { background: linear-gradient(135deg, #6a4c93, #b5179e); }
+  .tab-card:nth-child(5) { background: linear-gradient(135deg, #ff9f1c, #ffca3a); color: #1f2438; }
+  .tab-card:hover { transform: translateY(-2px); }
+  .tab-card.active {
+    border-color: #fff;
+    transform: scale(1.03);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+  }
+  .tab-sub { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; opacity: 0.92; }
+  .tab-name { font-size: 1.02rem; font-weight: 900; margin: 4px 0; }
+  .tab-pts {
+    font-size: 0.84rem;
+    font-weight: 800;
+    background: rgba(255,255,255,0.26);
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  /* Игровая карточка */
+  .stage {
+    background: var(--card);
+    border-radius: 26px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 3px solid #fff;
+  }
+  .stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 3px dashed #e2e8f0;
+  }
+  .stage-head h2 {
+    margin: 0;
+    font-size: 1.32rem;
+    color: var(--purple);
+  }
+  .stage-desc {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  /* Игра 1: Vocabulary */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 18px;
+  }
+  @media (max-width: 740px) {
+    .vocab-grid { grid-template-columns: 1fr; }
+  }
+  .word-bank {
+    background: linear-gradient(180deg, #fff8e7 0%, #fff0f3 100%);
+    border: 3px dashed #ff924c;
+    border-radius: 20px;
+    padding: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-content: flex-start;
+  }
+  .word-pill {
+    background: #fff;
+    border: 2.5px solid #ff595e;
+    border-radius: 14px;
+    padding: 7px 13px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s;
+  }
+  .word-pill.selected {
+    background: #ff595e;
+    color: #fff;
+    transform: scale(1.05);
+  }
+  .word-pill.done {
+    background: #dcfce7;
+    border-color: #8ac926;
+    color: #166534;
+    opacity: 0.62;
+    pointer-events: none;
+  }
+
+  .tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+  }
+  .pic-tile {
+    border-radius: 18px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    border: 3px solid transparent;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.07);
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .pic-tile:hover { transform: scale(1.02); border-color: #1982c4; }
+  .pic-tile.done { border-color: #2ec4b6; background: #d8f3dc !important; }
+  .pic-tile.err { border-color: #ff595e; animation: shake 0.35s; }
+  .pic-left { display: flex; align-items: center; gap: 9px; }
+  .pic-let {
+    width: 26px; height: 26px; border-radius: 9px;
+    background: rgba(255,255,255,0.88);
+    font-weight: 900; display: flex; align-items: center; justify-content: center;
+  }
+  .pic-emoji { font-size: 2.1rem; }
+  .pic-txt { font-weight: 900; color: #1b4332; font-size: 0.92rem; }
+
+  /* Игры 2, 3, 5: Списки заданий */
+  .q-list { display: flex; flex-direction: column; gap: 13px; }
+  .q-row {
+    background: linear-gradient(90deg, #f8fafc 0%, #eef6ff 100%);
+    border: 2.5px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .q-row.done {
+    background: linear-gradient(90deg, #e9f5db 0%, #d8f3dc 100%);
+    border-color: #8ac926;
+  }
+  .opts-wrap { display: flex; flex-wrap: wrap; gap: 9px; }
+  .opt-btn {
+    background: #fff;
+    border: 2.5px solid #1982c4;
+    color: #1982c4;
+    border-radius: 14px;
+    padding: 8px 15px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover { background: #1982c4; color: #fff; }
+  .opt-btn.ok { background: #8ac926; border-color: #5e9414; color: #fff; }
+  .opt-btn.bad { background: #ff595e; border-color: #d62828; color: #fff; }
+
+  /* Игра 4: Диалоги */
+  .dial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 15px;
+  }
+  .dial-card {
+    border-radius: 20px;
+    padding: 17px;
+    background: linear-gradient(135deg, #f3e8ff 0%, #e0f2fe 100%);
+    border: 2.5px solid #c084fc;
+  }
+  .dial-card.done {
+    background: linear-gradient(135deg, #dcfce7 0%, #d1fae5 100%);
+    border-color: #2ec4b6;
+  }
+
+  /* Игра 5: Персонажи */
+  .kids-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+  .kid-card {
+    border-radius: 18px;
+    padding: 11px;
+    text-align: center;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    border: 2.5px solid #fff;
+  }
+  .kid-plate {
+    background: rgba(255,255,255,0.88);
+    border-radius: 12px;
+    padding: 5px;
+    margin: 5px 0;
+    font-size: 1.7rem;
+  }
+
+  /* Модальные окна */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 18, 40, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 200;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 26px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.3);
+  }
+
+  /* Сертификат */
+  .cert-frame {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #fde68a 100%);
+    border: 8px solid #ff9f1c;
+    outline: 4px dashed #ff595e;
+    outline-offset: -14px;
+    border-radius: 24px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  .cert-title {
+    font-size: 1.85rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff595e, #6a4c93, #1982c4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 6px 0;
+  }
+  .name-input {
+    border: none;
+    border-bottom: 3px dashed #6a4c93;
+    background: rgba(255,255,255,0.72);
+    border-radius: 10px 10px 0 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+    text-align: center;
+    color: #1f2438;
+    width: 85%;
+    max-width: 380px;
+    padding: 8px;
+    margin: 8px 0;
+    outline: none;
+  }
+  .cert-breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    margin: 14px 0;
+    text-align: center;
+  }
+  .bd-item {
+    background: rgba(255,255,255,0.85);
+    border-radius: 12px;
+    padding: 6px 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    border: 1.5px solid #fcd34d;
+  }
+  .score-box {
+    background: #fff;
+    border: 3px solid #8ac926;
+    border-radius: 18px;
+    padding: 12px 24px;
+    display: inline-block;
+    margin: 8px 0 12px;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certModal, #certModal * { visibility: visible; }
+    #certModal { position: fixed; inset: 0; background: #fff; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">🌈</div>
+      <div>
+        <h1>Spotlight 3 • Module 3 • Now I Know!</h1>
+        <small>Интерактивный тренажёр к контрольной работе (стр. 56–57)</small>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="score-pill">⭐ <span id="totalPts">0</span> / 100</div>
+      <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: Выкл</button>
+      <button class="btn btn-glass" id="melodyBtn" onclick="switchMelody()">🎶 Мелодия 1</button>
+      <button class="btn btn-glass" id="speedBtn" onclick="toggleSpeed()">🐢 Темп: 1.0x</button>
+      <button class="btn btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка</button>
+      <button class="btn btn-cert" onclick="openCert()">🏆 Сертификат</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs-grid" id="tabsGrid"></div>
+  <div class="stage" id="stageBox"></div>
+</div>
+
+<!-- Шпаргалка -->
+<div class="modal-bg" id="cheatModal" onclick="if(event.target===this) closeModal('cheatModal')">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 style="margin:0; color:#6a4c93;">📖 Шпаргалка: Spotlight 3, Module 3 (стр. 56–57)</h3>
+      <button class="btn" style="background:#eee;" onclick="closeModal('cheatModal')">✕ Закрыть</button>
+    </div>
+    <div style="background:#fff0f3; border-left:5px solid #ff595e; padding:12px; border-radius:12px; margin-bottom:12px;">
+      <b>1. Глагол LIKE (нравиться) и Do / Does:</b><br>
+      • С <b>I, you, we, they</b> → <b>like</b> / <b>don't like</b> / <b>Do ... like?</b><br>
+      • С <b>he, she, it</b> (Sue, Peter) → <b>likes</b> / <b>doesn't like</b> / <b>Does ... like?</b><br>
+      <i>Важно: после Does окончание -s у глагола исчезает (Does Sue like potatoes?).</i>
+    </div>
+    <div style="background:#e0f2fe; border-left:5px solid #1982c4; padding:12px; border-radius:12px; margin-bottom:12px;">
+      <b>2. Слова SOME и ANY (немного, несколько):</b><br>
+      • <b>SOME</b> — в утверждениях (<b>+</b>) и вежливых просьбах (<i>Can I have some meat?</i>)<br>
+      • <b>ANY</b> — в отрицаниях (<i>We haven't got any eggs</i>) и вопросах (<i>Have you got any cheese?</i>)
+    </div>
+    <div style="background:#dcfce7; border-left:5px solid #8ac926; padding:12px; border-radius:12px;">
+      <b>3. Реакция на еду (Communication):</b><br>
+      • <b>Yes, I do. Yum!</b> — Да, люблю. Вкусно!<br>
+      • <b>No, I don't. Yuk!</b> — Нет, не люблю. Фу!
+    </div>
+  </div>
+</div>
+
+<!-- Сертификат -->
+<div class="modal-bg" id="certModal" onclick="if(event.target===this) closeModal('certModal')">
+  <div class="modal-box">
+    <div class="cert-frame">
+      <div style="font-size:2.7rem;">🎓🌟🏆</div>
+      <div class="cert-title">CERTIFICATE OF ACHIEVEMENT</div>
+      <div style="font-weight:800; color:#6a4c93;">Spotlight 3 • Module 3 • «Now I Know!» (pp. 56–57)</div>
+      <p style="margin:12px 0 4px; font-weight:700;">Настоящим сертификатом награждается</p>
+      <input type="text" class="name-input" placeholder="Впишите имя ученика..." />
+      <div style="font-size:0.78rem; color:#6b7280;">(можно вписать сейчас или ручкой после распечатки)</div>
+
+      <div class="cert-breakdown" id="certBreakdown"></div>
+
+      <div class="score-box">
+        <div style="font-size:1.25rem; font-weight:900; color:#1982c4;">Итого: <span id="certPts">0</span> из 100 баллов</div>
+        <div style="font-size:1.15rem; font-weight:900; color:#5e9414; margin-top:4px;" id="certGrade">Оценка: —</div>
+      </div>
+
+      <p style="margin:6px 0 0; font-weight:700; color:#5a607a;">Успешное прохождение всех 5 заданий контрольного раздела!</p>
+    </div>
+    <div class="no-print" style="display:flex; justify-content:center; gap:10px; margin-top:16px; flex-wrap:wrap;">
+      <button class="btn btn-music on" onclick="window.print()">🖨️ Распечатать / PDF</button>
+      <button class="btn btn-cheat" onclick="resetAll()">🔄 Сбросить и пройти заново</button>
+      <button class="btn" style="background:#e2e8f0;" onclick="closeModal('certModal')">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- АУДИО И ОЗВУЧКА ---
+let speechSpeed = 1.0;
+let audioCtx = null;
+let musicOn = false;
+let musicTimer = null;
+let melodyIdx = 0;
+
+const melodies = [
+  { name: "Мелодия 1", notes: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46], tempo: 420 },
+  { name: "Мелодия 2", notes: [392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 587.33], tempo: 380 }
+];
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = window.speechSynthesis.getVoices();
+  const enVoice = voices.find(v => v.lang.startsWith('en-GB')) || voices.find(v => v.lang.startsWith('en'));
+  if (enVoice) u.voice = enVoice;
+  u.lang = 'en-US';
+  u.rate = speechSpeed;
+  window.speechSynthesis.speak(u);
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+function toggleSpeed() {
+  speechSpeed = speechSpeed === 1.0 ? 0.75 : 1.0;
+  document.getElementById('speedBtn').textContent = speechSpeed === 1.0 ? '🐢 Темп: 1.0x' : '🐢 Темп: 0.75x';
+}
+
+function playNote(freq, dur = 0.16, type = 'triangle', vol = 0.1) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function playWin() {
+  playNote(523.25, 0.12);
+  setTimeout(() => playNote(659.25, 0.12), 90);
+  setTimeout(() => playNote(783.99, 0.22), 180);
+}
+
+function playFail() {
+  playNote(220, 0.18, 'sawtooth', 0.08);
+  setTimeout(() => playNote(175, 0.22, 'sawtooth', 0.08), 140);
+}
+
+function startMusicLoop() {
+  clearInterval(musicTimer);
+  const m = melodies[melodyIdx];
+  let step = 0;
+  musicTimer = setInterval(() => {
+    if (!musicOn) return;
+    playNote(m.notes[step % m.notes.length], 0.24, 'sine', 0.04);
+    step++;
+  }, m.tempo);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (musicOn) {
+    musicOn = false;
+    clearInterval(musicTimer);
+    btn.textContent = '🎵 Музыка: Выкл';
+    btn.classList.remove('on');
+  } else {
+    musicOn = true;
+    btn.textContent = '🎵 Музыка: Вкл';
+    btn.classList.add('on');
+    startMusicLoop();
+  }
+}
+
+function switchMelody() {
+  melodyIdx = (melodyIdx + 1) % melodies.length;
+  document.getElementById('melodyBtn').textContent = '🎶 ' + melodies[melodyIdx].name;
+  if (musicOn) startMusicLoop();
+}
+
+// --- ДАННЫЕ ВСЕХ 5 ЗАДАНИЙ СТР. 56-57 ---
+let scores = [0, 0, 0, 0, 0];
+let currentTab = 0;
+
+// Задание 1 (стр. 56): Vocabulary (20 баллов = 10 слов по 2 балла)
+const vocabData = [
+  { id: 1, word: 'eggs', let: 'g', art: '🥚🍳', bg: '#fef9c3', done: false },
+  { id: 2, word: 'orange juice', let: 'j', art: '🍊🧃', bg: '#ffedd5', done: false },
+  { id: 3, word: 'cake', let: 'b', art: '🎂🍓', bg: '#fce7f3', done: false },
+  { id: 4, word: 'lemonade', let: 'h', art: '🍋🥤', bg: '#fef08a', done: false },
+  { id: 5, word: 'chocolate', let: 'c', art: '🍫🤎', bg: '#f3e8ff', done: false },
+  { id: 6, word: 'milk', let: 'k', art: '🥛🐄', bg: '#e0f2fe', done: false },
+  { id: 7, word: 'sandwiches', let: 'e', art: '🥪🧀', bg: '#dcfce7', done: false },
+  { id: 8, word: 'water', let: 'f', art: '💧🚰', bg: '#cffafe', done: false },
+  { id: 9, word: 'ice cream', let: 'd', art: '🍨🍦', bg: '#fae8ff', done: false },
+  { id: 10, word: 'rice', let: 'i', art: '🍚🥢', bg: '#f1f5f9', done: false }
+];
+const tileLetters = ['b','c','d','e','f','g','h','i','j','k'];
+let selectedWord = null;
+
+// Задание 2 (стр. 56): Grammar — Like / Likes & Do / Does (4 вопроса по 5 баллов = 20)
+const task2Data = [
+  { n: 1, opts: [{l:'A', t:"We doesn't like milk.", ok:false}, {l:'B', t:"We don't like milk.", ok:true}], done: false },
+  { n: 2, opts: [{l:'A', t:"Does Sue likes potatoes?", ok:false}, {l:'B', t:"Does Sue like potatoes?", ok:true}], done: false },
+  { n: 3, opts: [{l:'A', t:"I like chips.", ok:true}, {l:'B', t:"I likes chips.", ok:false}], done: false },
+  { n: 4, opts: [{l:'A', t:"Peter, does you like rice?", ok:false}, {l:'B', t:"Peter, do you like rice?", ok:true}], done: false }
+];
+
+// Задание 3 (стр. 56): Grammar — Some / Any (5 вопросов по 4 балла = 20)
+const task3Data = [
+  { n: 1, a: "We haven't got", b: "eggs.", ans: "any", full: "We haven't got any eggs.", done: false },
+  { n: 2, a: "Have you got", b: "cheese?", ans: "any", full: "Have you got any cheese?", done: false },
+  { n: 3, a: "Can I have", b: "meat?", ans: "some", full: "Can I have some meat?", done: false },
+  { n: 4, a: "I haven't got", b: "cake.", ans: "any", full: "I haven't got any cake.", done: false },
+  { n: 5, a: "We've got", b: "burgers.", ans: "some", full: "We've got some burgers.", done: false }
+];
+
+// Задание 4 (стр. 57): Communication (4 диалога по 5 баллов = 20)
+const task4Data = [
+  { n: 1, q: "Do you like biscuits?", pre: "Yes, ", ans: "I do. Yum!", done: false },
+  { n: 2, q: "Do you like milk?", pre: "No, ", ans: "I don't. Yuk!", done: false },
+  { n: 3, q: "Do you like sausages?", pre: "No, ", ans: "I don't. Yuk!", done: false },
+  { n: 4, q: "Do you like rice?", pre: "Yes, ", ans: "I do. Yum!", done: false }
+];
+
+// Задание 5 (стр. 57): Reading and Writing (5 предложений по 4 балла = 20)
+const kidsData = [
+  { name: "Tina", emoji: "👧", food: "🍗🥕", ru: "курица и морковь", bg: "#ffd6a5" },
+  { name: "Wendy", emoji: "👩", food: "🍝🥦", ru: "паста и овощи", bg: "#caffbf" },
+  { name: "Theo", emoji: "👦", food: "🥩🥔", ru: "мясо и картофель", bg: "#9bf6ff" },
+  { name: "Frank (образец)", emoji: "🧑", food: "🍗🥕", ru: "курица и морковь", bg: "#bdb2ff" },
+  { name: "Simon", emoji: "🧒", food: "🍕🥗", ru: "пицца и салат", bg: "#ffc6ff" },
+  { name: "Sam", emoji: "👱‍♂️", food: "🍚🌭", ru: "рис и сосиски", bg: "#fdffb6" }
+];
+
+const task5Data = [
+  { n: 1, txt: "I like chicken and carrots.", ans: "Tina", done: false },
+  { n: 2, txt: "I like pasta and vegetables.", ans: "Wendy", done: false },
+  { n: 3, txt: "I like rice and sausages.", ans: "Sam", done: false },
+  { n: 4, txt: "I like meat and potatoes.", ans: "Theo", done: false },
+  { n: 5, txt: "I like pizza and salad.", ans: "Simon", done: false }
+];
+
+function updateUI() {
+  document.getElementById('totalPts').textContent = scores.reduce((a, b) => a + b, 0);
+  const meta = [
+    { sub: "Стр. 56 • Упр. 1", name: "🍎 Vocabulary", max: 20 },
+    { sub: "Стр. 56 • Упр. 2", name: "✨ Like / Likes", max: 20 },
+    { sub: "Стр. 56 • Упр. 3", name: "🧺 Some / Any", max: 20 },
+    { sub: "Стр. 57 • Упр. 4", name: "😋 Communication", max: 20 },
+    { sub: "Стр. 57 • Упр. 5", name: "🍽️ Reading & Writing", max: 20 }
+  ];
+  document.getElementById('tabsGrid').innerHTML = meta.map((m, idx) => `
+    <div class="tab-card ${currentTab === idx ? 'active' : ''}" onclick="setTab(${idx})">
+      <div class="tab-sub">${m.sub} ${scores[idx] === m.max ? '✅' : ''}</div>
+      <div class="tab-name">${m.name}</div>
+      <div class="tab-pts">${scores[idx]} / ${m.max} баллов</div>
+    </div>
+  `).join('');
+}
+
+function setTab(idx) {
+  currentTab = idx;
+  updateUI();
+  renderStage();
+}
+
+function renderStage() {
+  const box = document.getElementById('stageBox');
+  if (currentTab === 0) {
+    box.innerHTML = `
+      <div class="stage-head">
+        <div>
+          <h2>🍎 1. Прочитай и соотнеси слова и картинки (20 баллов)</h2>
+          <div class="stage-desc">Нажми на английское слово слева, а затем на подходящую цветную картинку справа. Образец: <b>e.g. biscuits — a 🍪</b></div>
+        </div>
+      </div>
+      <div class="vocab-grid">
+        <div class="word-bank">
+          <div class="word-pill done"><span>e.g. biscuits (a)</span></div>
+          ${vocabData.map(w => `
+            <div class="word-pill ${selectedWord === w.id ? 'selected' : ''} ${w.done ? 'done' : ''}" onclick="pickWord(${w.id})">
+              <button class="btn btn-speak" onclick="event.stopPropagation(); speak('${w.word}')">🔊</button>
+              <span>${w.id}. ${w.word}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="tiles-grid">
+          <div class="pic-tile done" style="background:#d8f3dc;">
+            <div class="pic-left"><span class="pic-let">a</span><span class="pic-emoji">🍪</span><span class="pic-txt">biscuits</span></div><span>✅</span>
+          </div>
+          ${tileLetters.map(l => {
+            const it = vocabData.find(x => x.let === l);
+            return `
+              <div class="pic-tile ${it.done ? 'done' : ''}" id="pic-${l}" style="background:${it.bg};" onclick="hitTile('${l}')">
+                <div class="pic-left">
+                  <span class="pic-let">${l}</span>
+                  <span class="pic-emoji">${it.art}</span>
+                  ${it.done ? `<span class="pic-txt">${it.word}</span>` : ''}
+                </div>
+                ${it.done ? '✅' : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  } else if (currentTab === 1) {
+    box.innerHTML = `
+      <div class="stage-head">
+        <div>
+          <h2>✨ 2. Прочитай и выбери правильное предложение (20 баллов)</h2>
+          <div class="stage-desc">Вспомни правила употребления <b>like / likes</b> и <b>do / does</b>.</div>
+        </div>
+      </div>
+      <div class="q-list">
+        ${task2Data.map((q, qi) => `
+          <div class="q-row ${q.done ? 'done' : ''}">
+            <div style="font-weight:900; font-size:1.08rem; color:#6a4c93;">Вопрос ${q.n}</div>
+            <div class="opts-wrap">
+              ${q.opts.map((o, oi) => `
+                <button class="opt-btn ${q.done && o.ok ? 'ok' : ''}" onclick="solve2(${qi}, ${oi}, this)">
+                  <span onclick="event.stopPropagation(); speak('${o.t.replace(/'/g, "\'")}')">🔊</span> ${o.l}: ${o.t}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (currentTab === 2) {
+    box.innerHTML = `
+      <div class="stage-head">
+        <div>
+          <h2>🧺 3. Прочитай и выбери правильное слово: some или any (20 баллов)</h2>
+          <div class="stage-desc">Выбери <b>some</b> или <b>any</b> для каждого предложения.</div>
+        </div>
+      </div>
+      <div class="q-list">
+        ${task3Data.map((q, qi) => `
+          <div class="q-row ${q.done ? 'done' : ''}">
+            <div style="display:flex; align-items:center; gap:9px; font-weight:800; font-size:1.06rem;">
+              <button class="btn btn-speak" onclick="speak('${q.full.replace(/'/g, "\'")}')">🔊</button>
+              <span>${q.n}. ${q.a} <span style="background:#fff; padding:2px 10px; border-radius:8px; border:2px dashed #1982c4; color:#ff595e;">${q.done ? q.ans : 'some / any'}</span> ${q.b}</span>
+            </div>
+            <div class="opts-wrap">
+              ${['some', 'any'].map(w => `
+                <button class="opt-btn ${q.done && w === q.ans ? 'ok' : ''}" onclick="solve3(${qi}, '${w}', this)">${w}</button>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (currentTab === 3) {
+    box.innerHTML = `
+      <div class="stage-head">
+        <div>
+          <h2>😋 4. Впиши I do. Yum! или I don't. Yuk! (20 баллов)</h2>
+          <div class="stage-desc">Выбери правильную реплику для каждого мини-диалога.</div>
+        </div>
+      </div>
+      <div class="dial-grid">
+        ${task4Data.map((d, di) => `
+          <div class="dial-card ${d.done ? 'done' : ''}">
+            <div style="font-weight:900; color:#6a4c93; margin-bottom:6px;">Диалог ${d.n}</div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <button class="btn btn-speak" onclick="speak('${d.q}')">🔊</button>
+              <span><b>A:</b> ${d.q}</span>
+            </div>
+            <div style="font-size:1.05rem; margin-bottom:10px;">
+              <b>B:</b> ${d.pre} <b style="color:#15803d;">${d.done ? d.ans : '...'}</b>
+            </div>
+            <div class="opts-wrap">
+              ${["I do. Yum!", "I don't. Yuk!"].map(opt => `
+                <button class="opt-btn ${d.done && opt === d.ans ? 'ok' : ''}" onclick="solve4(${di}, '${opt.replace(/'/g, "\'")}', this)">${opt}</button>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (currentTab === 4) {
+    box.innerHTML = `
+      <div class="stage-head">
+        <div>
+          <h2>🍽️ 5. Кто это говорит? Прочитай и выбери имя (20 баллов)</h2>
+          <div class="stage-desc">Посмотри на блюда ребят (образец: <b>e.g. I like chicken and carrots. — Frank</b>) и выбери автора каждой фразы.</div>
+        </div>
+      </div>
+      <div class="kids-grid">
+        ${kidsData.map(k => `
+          <div class="kid-card" style="background:${k.bg};">
+            <div style="font-size:1.8rem;">${k.emoji}</div>
+            <div style="font-weight:900;">${k.name}</div>
+            <div class="kid-plate">${k.food}</div>
+            <div style="font-size:0.78rem; font-weight:700;">${k.ru}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="q-list">
+        ${task5Data.map((q, qi) => `
+          <div class="q-row ${q.done ? 'done' : ''}">
+            <div style="display:flex; align-items:center; gap:9px; font-weight:800; font-size:1.05rem;">
+              <button class="btn btn-speak" onclick="speak('${q.txt}')">🔊</button>
+              <span>${q.n}. ${q.txt}</span>
+            </div>
+            <div class="opts-wrap">
+              ${["Tina", "Wendy", "Theo", "Simon", "Sam"].map(nm => `
+                <button class="opt-btn ${q.done && nm === q.ans ? 'ok' : ''}" onclick="solve5(${qi}, '${nm}', this)">${nm}</button>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+}
+
+function pickWord(id) {
+  selectedWord = id;
+  const item = vocabData.find(x => x.id === id);
+  if (item) speak(item.word);
+  renderStage();
+}
+
+function hitTile(letChar) {
+  if (!selectedWord) return;
+  const item = vocabData.find(x => x.id === selectedWord);
+  if (!item || item.done) return;
+  if (item.let === letChar) {
+    item.done = true;
+    selectedWord = null;
+    scores[0] += 2;
+    playWin();
+    updateUI();
+    renderStage();
+  } else {
+    playFail();
+    const el = document.getElementById('pic-' + letChar);
+    if (el) { el.classList.add('err'); setTimeout(() => el.classList.remove('err'), 400); }
+  }
+}
+
+function solve2(qi, oi, btn) {
+  const q = task2Data[qi];
+  const o = q.opts[oi];
+  speak(o.t);
+  if (q.done) return;
+  if (o.ok) { q.done = true; scores[1] += 5; playWin(); updateUI(); renderStage(); }
+  else { playFail(); btn.classList.add('bad'); setTimeout(() => btn.classList.remove('bad'), 450); }
+}
+
+function solve3(qi, w, btn) {
+  const q = task3Data[qi];
+  if (q.done) { speak(q.full); return; }
+  if (w === q.ans) { q.done = true; scores[2] += 4; playWin(); speak(q.full); updateUI(); renderStage(); }
+  else { playFail(); btn.classList.add('bad'); setTimeout(() => btn.classList.remove('bad'), 450); }
+}
+
+function solve4(di, opt, btn) {
+  const d = task4Data[di];
+  if (d.done) { speak(d.pre + d.ans); return; }
+  if (opt === d.ans) { d.done = true; scores[3] += 5; playWin(); speak(d.pre + d.ans); updateUI(); renderStage(); }
+  else { playFail(); btn.classList.add('bad'); setTimeout(() => btn.classList.remove('bad'), 450); }
+}
+
+function solve5(qi, nm, btn) {
+  const q = task5Data[qi];
+  if (q.done) { speak(q.txt); return; }
+  if (nm === q.ans) { q.done = true; scores[4] += 4; playWin(); speak(q.txt); updateUI(); renderStage(); }
+  else { playFail(); btn.classList.add('bad'); setTimeout(() => btn.classList.remove('bad'), 450); }
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function openCert() {
+  const total = scores.reduce((a, b) => a + b, 0);
+  document.getElementById('certPts').textContent = total;
+  const labels = ["1. Vocabulary", "2. Like/Likes", "3. Some/Any", "4. Dialogues", "5. Reading"];
+  document.getElementById('certBreakdown').innerHTML = labels.map((lb, i) => `
+    <div class="bd-item">${lb}: ${scores[i]}/20</div>
+  `).join('');
+
+  let grade = 'Попробуй набрать от 50 баллов!';
+  if (total >= 85) grade = 'Оценка: 5 (Отлично!) 🌟🎉';
+  else if (total >= 65) grade = 'Оценка: 4 (Хорошо!) 👍✨';
+  else if (total >= 50) grade = 'Оценка: 3 (Удовлетворительно) 👌';
+  document.getElementById('certGrade').textContent = grade;
+  playWin();
+  openModal('certModal');
+}
+
+function resetAll() {
+  scores = [0, 0, 0, 0, 0];
+  vocabData.forEach(x => x.done = false);
+  task2Data.forEach(x => x.done = false);
+  task3Data.forEach(x => x.done = false);
+  task4Data.forEach(x => x.done = false);
+  task5Data.forEach(x => x.done = false);
+  selectedWord = null;
+  closeModal('certModal');
+  setTab(0);
+}
+
+updateUI();
+renderStage();
+</script>
+</body>
+</html>
